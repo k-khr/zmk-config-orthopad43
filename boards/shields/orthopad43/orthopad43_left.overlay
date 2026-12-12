@@ -49,3 +49,24 @@
 &adc {
     status = "disabled";
 };
+
+/ {
+    trackpad_listener: trackpad_listener {
+        compatible = "zmk,input-listener";
+        device = <&trackpad>;
+    };
+
+    splits {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        split_input: split_input@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+    split_trackpad_listener: split_trackpad_listener {
+        compatible = "zmk,input-listener";
+        device = <&split_input>;
+    };
+};

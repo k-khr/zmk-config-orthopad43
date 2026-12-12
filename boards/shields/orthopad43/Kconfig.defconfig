@@ -28,4 +28,11 @@ config EC11
 config ZMK_BATTERY_REPORTING
     default n
 
+# Azoteq TPS43/TPS65 trackpad on J1 (either half; see overlays).
+config ZMK_POINTING
+    default y
+
+config I2C
+    default y
+
 endif # SHIELD_ORTHOPAD43_LEFT || SHIELD_ORTHOPAD43_RIGHT

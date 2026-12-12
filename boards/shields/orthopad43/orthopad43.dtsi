@@ -19,8 +19,11 @@
  *
  * J1 is an Azoteq TPS43/TPS65 trackpad connector
  * (1 RDY = P0.29, 2 NRST = P0.28, 3 GND, 4 +3V3, 5 SCL = P0.05,
- * 6 SDA = P0.04). Trackpad node is added per-half once we know
- * which half it is mounted on.
+ * 6 SDA = P0.04). The trackpad node is enabled on both halves:
+ * on the half without one, I2C setup fails at init (RDY is pulled
+ * down so it cannot interrupt) and that half just has no pointing
+ * device. Left listens locally and to the split input; right
+ * forwards its trackpad events over the split link.
  */
 
 #define ORTHOPAD43_ROW_GPIOS \
@@ -69,5 +72,24 @@ RC(3,6) RC(3,5) RC(3,4) RC(4,3) RC(3,2) RC(3,1) RC(3,0)        RC(3,7) RC(3,8) R
         compatible = "zmk,keymap-sensors";
         sensors = <&left_encoder>;
         triggers-per-rotation = <20>;
+    };
+};
+
+&xiao_i2c {
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
+
+    trackpad: iqs5xx@74 {
+        compatible = "azoteq,iqs5xx";
+        reg = <0x74>;
+        status = "okay";
+        rdy-gpios = <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+        reset-gpios = <&gpio0 28 GPIO_ACTIVE_LOW>;
+        one-finger-tap;
+        two-finger-tap;
+        press-and-hold;
+        press-and-hold-time = <250>;
+        scroll;
+        natural-scroll-y;
     };
 };

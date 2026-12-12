@@ -28,3 +28,15 @@
 &adc {
     status = "disabled";
 };
+
+/ {
+    splits {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        split_input: split_input@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+            device = <&trackpad>;
+        };
+    };
+};
