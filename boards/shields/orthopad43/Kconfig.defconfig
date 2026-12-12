@@ -23,9 +23,6 @@ config NFCT_PINS_AS_GPIOS
 config EC11
     default y
 
-config EC11_TRIGGER_GLOBAL_THREAD
-    default y
-
 # Col5 is P0.31, the XIAO battery-sense pin. The matrix wins over
 # battery reporting (see the vbatt deletion in the overlays).
 config ZMK_BATTERY_REPORTING
