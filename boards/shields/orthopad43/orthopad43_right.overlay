@@ -3,3 +3,28 @@
 &default_transform {
     col-offset = <7>;
 };
+
+/ {
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+        row-gpios = ORTHOPAD43_ROW_GPIOS;
+        col-gpios = ORTHOPAD43_COL_GPIOS;
+    };
+};
+
+/* P0.31 is Col5 here, not a battery ADC input. Drop the board's
+ * vbatt node so nothing samples P0.31 or drives the divider
+ * enable on P0.14 while the matrix is scanning. */
+/ {
+    chosen {
+        /delete-property/ zmk,battery;
+    };
+};
+
+/delete-node/ &vbatt;
+
+&adc {
+    status = "disabled";
+};

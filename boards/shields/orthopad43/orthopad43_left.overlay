@@ -1,1 +1,51 @@
 #include "orthopad43.dtsi"
+
+/ {
+    kscan1: kscan_matrix {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+        row-gpios = ORTHOPAD43_ROW_GPIOS;
+        col-gpios = ORTHOPAD43_COL_GPIOS;
+    };
+
+    kscan2: kscan_encoder_push {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+        /* Encoder push: S1 = P1.13, S2 = GND */
+        input-gpios = <&gpio1 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+
+    kscan0: kscan_composite {
+        compatible = "zmk,kscan-composite";
+        rows = <5>;
+        columns = <7>;
+        matrix {
+            kscan = <&kscan1>;
+        };
+        direct {
+            kscan = <&kscan2>;
+            row-offset = <4>;
+            col-offset = <3>;
+        };
+    };
+};
+
+&left_encoder {
+    status = "okay";
+};
+
+/* P0.31 is Col5 here, not a battery ADC input. Drop the board's
+ * vbatt node so nothing samples P0.31 or drives the divider
+ * enable on P0.14 while the matrix is scanning. */
+/ {
+    chosen {
+        /delete-property/ zmk,battery;
+    };
+};
+
+/delete-node/ &vbatt;
+
+&adc {
+    status = "disabled";
+};
